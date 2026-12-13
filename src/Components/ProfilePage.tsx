@@ -142,12 +142,12 @@ export default function ProfilePage() {
           Coders, shipping a kids' coding platform 5 weeks ahead of schedule.
         </p>
         <p className="bio">
-          Now I'm building toward AI engineering. learning RAG systems, LLM integrations, and vector
+          Now I'm building toward AI engineering: learning RAG systems, LLM integrations, and vector
           search by shipping real projects. I document the journey through build-along content and
           open-source code.
         </p>
         <p className="bio open-to">
-          Open to full-stack, frontend, and backend TypeScript/Node roles.
+          Open to AI engineering, full-stack, frontend, and backend roles (TypeScript/Node).
         </p>
       </section>
       <div className="social-links" aria-label="Primary actions">

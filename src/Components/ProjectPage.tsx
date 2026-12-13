@@ -54,20 +54,8 @@ const projects: Project[] = [
     badges: [
       {
         type: 'build',
-        label: 'CI Passing',
-        url: 'https://img.shields.io/badge/CI-passing-brightgreen',
-        href: 'https://github.com/howardsun-dev/LANShare/actions/workflows/ci.yml',
-      },
-      {
-        type: 'release',
-        label: 'v1.2.0',
-        url: 'https://img.shields.io/badge/release-v1.2.0-blue',
-        href: 'https://github.com/howardsun-dev/LANShare/releases',
-      },
-      {
-        type: 'pipeline',
-        label: 'Test/Lint/Build',
-        url: 'https://img.shields.io/badge/tests%2Flint%2Fbuild-passing-brightgreen',
+        label: 'CI',
+        url: 'https://github.com/howardsun-dev/LANShare/actions/workflows/ci.yml/badge.svg',
         href: 'https://github.com/howardsun-dev/LANShare/actions/workflows/ci.yml',
       },
     ],
@@ -89,7 +77,7 @@ const projects: Project[] = [
       },
       {
         label: 'View Release',
-        href: 'https://github.com/howardsun-dev/LANShare-electron/releases/tag/v1.0.0',
+        href: 'https://github.com/howardsun-dev/LANShare-electron/releases/tag/v1.0.1',
       },
       {
         label: 'View Workflow',
@@ -106,14 +94,14 @@ const projects: Project[] = [
     badges: [
       {
         type: 'build',
-        label: 'CI Passing',
-        url: 'https://img.shields.io/badge/CI-passing-brightgreen',
+        label: 'CI',
+        url: 'https://github.com/howardsun-dev/LANShare-electron/actions/workflows/ci.yml/badge.svg',
         href: 'https://github.com/howardsun-dev/LANShare-electron/actions/workflows/ci.yml',
       },
       {
         type: 'release',
-        label: 'v1.0.0',
-        url: 'https://img.shields.io/badge/release-v1.0.0-blue',
+        label: 'v1.0.1',
+        url: 'https://img.shields.io/badge/release-v1.0.1-blue',
         href: 'https://github.com/howardsun-dev/LANShare-electron/releases',
       },
       {
@@ -150,22 +138,10 @@ const projects: Project[] = [
     media: [],
     badges: [
       {
-        type: 'build',
-        label: 'CI Passing',
-        url: 'https://img.shields.io/badge/CI-passing-brightgreen',
-        href: 'https://github.com/howardsun-dev/quickchat/actions/workflows/ci.yml',
-      },
-      {
         type: 'deployed',
         label: 'Live Demo',
         url: 'https://img.shields.io/badge/demo-live-brightgreen',
         href: 'https://quickchat-v72jh.sevalla.app/login',
-      },
-      {
-        type: 'pipeline',
-        label: 'Test/Lint/Build',
-        url: 'https://img.shields.io/badge/tests%2Flint%2Fbuild-passing-brightgreen',
-        href: 'https://github.com/howardsun-dev/quickchat/actions/workflows/ci.yml',
       },
     ],
   },
@@ -195,14 +171,8 @@ const projects: Project[] = [
     badges: [
       {
         type: 'build',
-        label: 'CI Passing',
-        url: 'https://img.shields.io/badge/CI-passing-brightgreen',
-        href: 'https://github.com/howardsun-dev/discord-job-scraper/actions/workflows/ci.yml',
-      },
-      {
-        type: 'pipeline',
-        label: 'Test/Lint/Build',
-        url: 'https://img.shields.io/badge/tests%2Flint%2Fbuild-passing-brightgreen',
+        label: 'CI',
+        url: 'https://github.com/howardsun-dev/discord-job-scraper/actions/workflows/ci.yml/badge.svg?branch=dev',
         href: 'https://github.com/howardsun-dev/discord-job-scraper/actions/workflows/ci.yml',
       },
     ],
@@ -237,8 +207,8 @@ const projects: Project[] = [
     badges: [
       {
         type: 'build',
-        label: 'CI Passing',
-        url: 'https://img.shields.io/badge/CI-passing-brightgreen',
+        label: 'CI',
+        url: 'https://github.com/open-source-labs/Swell/actions/workflows/unit-tests.yml/badge.svg',
         href: 'https://github.com/open-source-labs/Swell/actions/workflows/unit-tests.yml',
       },
       {
@@ -246,12 +216,6 @@ const projects: Project[] = [
         label: 'v1.19.0',
         url: 'https://img.shields.io/badge/release-v1.19.0-blue',
         href: 'https://github.com/open-source-labs/Swell/releases',
-      },
-      {
-        type: 'pipeline',
-        label: 'Test/Lint/Build',
-        url: 'https://img.shields.io/badge/tests%2Flint%2Fbuild-passing-brightgreen',
-        href: 'https://github.com/open-source-labs/Swell/actions/workflows/unit-tests.yml',
       },
     ],
   },
@@ -272,7 +236,17 @@ const projects: Project[] = [
       'CloudFront',
       'GitHub Actions',
     ],
-    links: [],
+    links: [
+      {
+        label: 'View Repository',
+        href: 'https://github.com/howardsun-dev/cicd-portfolio',
+        kind: 'primary',
+      },
+      {
+        label: 'View Workflow',
+        href: 'https://github.com/howardsun-dev/cicd-portfolio/actions/workflows/main.yml',
+      },
+    ],
     status: 'live',
     proofPoints: [
       'GitHub Actions deploy pipeline',
@@ -283,8 +257,8 @@ const projects: Project[] = [
     badges: [
       {
         type: 'build',
-        label: 'CI Passing',
-        url: 'https://img.shields.io/badge/CI-passing-brightgreen',
+        label: 'CI',
+        url: 'https://github.com/howardsun-dev/cicd-portfolio/actions/workflows/main.yml/badge.svg',
         href: 'https://github.com/howardsun-dev/cicd-portfolio/actions/workflows/main.yml',
       },
       {
@@ -292,12 +266,6 @@ const projects: Project[] = [
         label: 'Live Site',
         url: 'https://img.shields.io/badge/Deployed-Howardsun.me-brightgreen',
         href: 'https://howardsun.me',
-      },
-      {
-        type: 'pipeline',
-        label: 'Test/Lint/Build',
-        url: 'https://img.shields.io/badge/tests%2Flint%2Fbuild-passing-brightgreen',
-        href: 'https://github.com/howardsun-dev/cicd-portfolio/actions/workflows/main.yml',
       },
     ],
   },
