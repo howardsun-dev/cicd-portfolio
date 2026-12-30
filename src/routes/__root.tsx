@@ -1,5 +1,28 @@
-import { Link, Outlet, createRootRoute } from '@tanstack/react-router';
+import { lazy, Suspense } from 'react';
+import {
+  CatchBoundary,
+  Link,
+  Outlet,
+  createRootRoute,
+  useRouterState,
+} from '@tanstack/react-router';
 import SiteNav from '../Components/SiteNav';
+
+const ConstellationBackground = lazy(() => import('../Components/ConstellationBackground'));
+
+// Decorative, so it loads after the first page and any failure leaves the plain background.
+function Background() {
+  const pageReady = useRouterState({ select: (state) => state.resolvedLocation !== undefined });
+  if (!pageReady) return null;
+
+  return (
+    <CatchBoundary getResetKey={() => 'background'} errorComponent={() => null}>
+      <Suspense fallback={null}>
+        <ConstellationBackground />
+      </Suspense>
+    </CatchBoundary>
+  );
+}
 
 export const Route = createRootRoute({
   notFoundComponent: () => (
@@ -22,6 +45,7 @@ export const Route = createRootRoute({
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
+        <Background />
         <SiteNav />
         <Outlet />
       </>

@@ -1,8 +1,8 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-vi.mock('../../Components/ProjectConstellation', () => ({
-  default: () => <div data-testid="project-constellation">Project map</div>,
+vi.mock('../../Components/ConstellationBackground', () => ({
+  default: () => <div data-testid="constellation-background" />,
 }));
 
 vi.mock('../../Components/TechStackCube', () => ({
@@ -26,6 +26,8 @@ describe('website navigation', () => {
       '#main-content',
     );
 
+    expect(await screen.findByTestId('constellation-background')).toBeInTheDocument();
+
     const primaryActions = screen.getByLabelText('Primary actions');
     expect(within(primaryActions).getAllByRole('link')).toHaveLength(3);
     expect(within(primaryActions).getByRole('link', { name: 'View Projects' })).toBeInTheDocument();
@@ -34,6 +36,9 @@ describe('website navigation', () => {
     expect(within(primaryActions).getByRole('button', { name: /resume/i })).toBeInTheDocument();
     expect(within(primaryActions).queryByRole('link', { name: /github/i })).not.toBeInTheDocument();
     expect(within(primaryActions).queryByRole('link', { name: /linkedin/i })).not.toBeInTheDocument();
+
+    const experience = screen.getByRole('region', { name: 'Experience' });
+    expect(within(experience).getAllByRole('article')).toHaveLength(3);
 
     const navigation = screen.getByRole('navigation', { name: 'Primary navigation' });
 
@@ -48,7 +53,15 @@ describe('website navigation', () => {
     await user.click(within(navigation).getByRole('link', { name: 'Projects' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Projects' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'LANShare' })).toBeInTheDocument();
-    expect(await screen.findByTestId('project-constellation')).toBeInTheDocument();
+    const cards = screen.getAllByRole('article');
+    expect(cards).toHaveLength(6);
+    expect(within(cards[0]).getByRole('link', { name: /open live demo/i })).toHaveAttribute(
+      'href',
+      'https://quickchat-v72jh.sevalla.app/login',
+    );
+    cards.forEach((card) => {
+      expect(within(card).getByRole('link', { name: /view (project )?repository/i })).toBeInTheDocument();
+    });
     expect(document.title).toBe('Howard Sun — Projects');
 
     await user.click(within(navigation).getByRole('link', { name: 'Tech Stack' }));

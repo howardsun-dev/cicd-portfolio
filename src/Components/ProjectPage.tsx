@@ -1,8 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { lazy, Suspense } from 'react';
 import { usePageTitle } from '../hooks/usePageTitle';
-
-const ProjectConstellation = lazy(() => import('./ProjectConstellation'));
 
 type Project = {
   id: string;
@@ -12,7 +9,7 @@ type Project = {
   outcome: string;
   tech: string[];
   links: { label: string; href: string; kind?: 'primary' | 'secondary' }[];
-  status: 'live' | 'in-progress' | 'contribution';
+  status: 'live' | 'download' | 'self-hosted' | 'in-progress' | 'contribution';
   proofPoints: string[];
   media?: Array<{ type: 'gif' | 'image'; url: string; alt: string }>;
   badges?: Array<{
@@ -25,40 +22,29 @@ type Project = {
 
 const projects: Project[] = [
   {
-    id: 'lanshare',
-    name: 'LANShare',
+    id: 'quickchat-real-time-chat-app',
+    name: 'QuickChat — Real-Time Chat App',
     description:
-      'A tiny TypeScript app for sharing a local folder across a trusted LAN through either a browser control UI or a direct CLI command.',
-    role: 'Solo builder',
+      'A deployed real-time chat app with authentication, Socket.io messaging, Zustand state management, and a polished Tailwind UI.',
+    role: 'Full-stack builder',
     outcome:
-      'Demonstrates CLI/product design, Express file streaming, secure path handling, browser-based controls, and CI-backed test coverage across unit, integration, and functional layers.',
-    tech: ['TypeScript', 'Node.js', 'Express', 'Playwright', 'Vitest', 'GitHub Actions'],
+      'Demonstrates realtime client/server behavior, auth flow, persistent chat data, and production deployment.',
+    tech: ['React', 'Node.js', 'Express', 'Socket.io', 'MongoDB', 'Zustand', 'Tailwind CSS'],
     links: [
       {
-        label: 'View Repository',
-        href: 'https://github.com/howardsun-dev/LANShare',
+        label: 'Open Live Demo',
+        href: 'https://quickchat-v72jh.sevalla.app/login',
         kind: 'primary',
       },
-      {
-        label: 'View Workflow',
-        href: 'https://github.com/howardsun-dev/LANShare/actions/workflows/ci.yml',
-      },
+      { label: 'View Repository', href: 'https://github.com/howardsun-dev/quickchat' },
     ],
     status: 'live',
     proofPoints: [
-      'Local control UI + direct CLI mode',
-      'Traversal-safe file serving',
-      'CI quality gate with lint, tests, and build',
+      'Live deployed app',
+      'JWT auth + realtime messaging',
+      'Frontend/backend integration',
     ],
     media: [],
-    badges: [
-      {
-        type: 'build',
-        label: 'CI',
-        url: 'https://github.com/howardsun-dev/LANShare/actions/workflows/ci.yml/badge.svg',
-        href: 'https://github.com/howardsun-dev/LANShare/actions/workflows/ci.yml',
-      },
-    ],
   },
   {
     id: 'lanshare-electron-desktop-app',
@@ -79,12 +65,8 @@ const projects: Project[] = [
         label: 'View Release',
         href: 'https://github.com/howardsun-dev/LANShare-electron/releases/tag/v1.0.1',
       },
-      {
-        label: 'View Workflow',
-        href: 'https://github.com/howardsun-dev/LANShare-electron/actions/workflows/release.yml',
-      },
     ],
-    status: 'live',
+    status: 'download',
     proofPoints: [
       'Windows/macOS/Linux release artifacts',
       'Electron-hosted local control UI',
@@ -113,67 +95,34 @@ const projects: Project[] = [
     ],
   },
   {
-    id: 'quickchat-real-time-chat-app',
-    name: 'QuickChat — Real-Time Chat App',
+    id: 'lanshare',
+    name: 'LANShare',
     description:
-      'A deployed real-time chat app with authentication, Socket.io messaging, Zustand state management, and a polished Tailwind UI.',
-    role: 'Full-stack builder',
-    outcome:
-      'Demonstrates realtime client/server behavior, auth flow, persistent chat data, and production deployment.',
-    tech: ['React', 'Node.js', 'Express', 'Socket.io', 'MongoDB', 'Zustand', 'Tailwind CSS'],
-    links: [
-      {
-        label: 'Open Live Demo',
-        href: 'https://quickchat-v72jh.sevalla.app/login',
-        kind: 'primary',
-      },
-      { label: 'View Repository', href: 'https://github.com/howardsun-dev/quickchat' },
-    ],
-    status: 'live',
-    proofPoints: [
-      'Live deployed app',
-      'JWT auth + realtime messaging',
-      'Frontend/backend integration',
-    ],
-    media: [],
-    badges: [
-      {
-        type: 'deployed',
-        label: 'Live Demo',
-        url: 'https://img.shields.io/badge/demo-live-brightgreen',
-        href: 'https://quickchat-v72jh.sevalla.app/login',
-      },
-    ],
-  },
-  {
-    id: 'discord-job-scraper-bot',
-    name: 'Discord Job Scraper Bot',
-    description:
-      'A Discord bot that turns job search into a programmable feed: slash commands now, scheduled scraping, persistence, filtering, and AI-assisted matching next.',
+      'A tiny TypeScript app for sharing a local folder across a trusted LAN through either a browser control UI or a direct CLI command.',
     role: 'Solo builder',
     outcome:
-      'Current milestone: Discord bot skeleton with /ping and /jobs commands; next milestone adds scraping and PostgreSQL.',
-    tech: ['Node.js', 'TypeScript', 'discord.js', 'Puppeteer', 'PostgreSQL', 'Docker', 'AWS'],
+      'Demonstrates CLI/product design, Express file streaming, secure path handling, browser-based controls, and CI-backed test coverage across unit, integration, and functional layers.',
+    tech: ['TypeScript', 'Node.js', 'Express', 'Playwright', 'Vitest', 'GitHub Actions'],
     links: [
       {
         label: 'View Repository',
-        href: 'https://github.com/howardsun-dev/discord-job-scraper',
+        href: 'https://github.com/howardsun-dev/LANShare',
         kind: 'primary',
       },
     ],
-    status: 'in-progress',
+    status: 'self-hosted',
     proofPoints: [
-      'Slash-command architecture',
-      'Docker-ready Node.js service',
-      'Roadmap toward AI/RAG job matching',
+      'Local control UI + direct CLI mode',
+      'Traversal-safe file serving',
+      'CI quality gate with lint, tests, and build',
     ],
     media: [],
     badges: [
       {
         type: 'build',
         label: 'CI',
-        url: 'https://github.com/howardsun-dev/discord-job-scraper/actions/workflows/ci.yml/badge.svg?branch=dev',
-        href: 'https://github.com/howardsun-dev/discord-job-scraper/actions/workflows/ci.yml',
+        url: 'https://github.com/howardsun-dev/LANShare/actions/workflows/ci.yml/badge.svg',
+        href: 'https://github.com/howardsun-dev/LANShare/actions/workflows/ci.yml',
       },
     ],
   },
@@ -220,6 +169,38 @@ const projects: Project[] = [
     ],
   },
   {
+    id: 'discord-job-scraper-bot',
+    name: 'Discord Job Scraper Bot',
+    description:
+      'Searches job boards from Discord slash commands, runs scheduled scrapes, and stores de-duplicated results in PostgreSQL.',
+    role: 'Solo builder',
+    outcome:
+      'Scraping, PostgreSQL storage, and scheduling are built; AI-assisted job matching is the next step.',
+    tech: ['Node.js', 'TypeScript', 'discord.js', 'Puppeteer', 'PostgreSQL', 'Docker', 'AWS'],
+    links: [
+      {
+        label: 'View Repository',
+        href: 'https://github.com/howardsun-dev/discord-job-scraper',
+        kind: 'primary',
+      },
+    ],
+    status: 'in-progress',
+    proofPoints: [
+      'Slash-command job search',
+      'Scheduled multi-board scraping',
+      'PostgreSQL storage with de-duplication',
+    ],
+    media: [],
+    badges: [
+      {
+        type: 'build',
+        label: 'CI',
+        url: 'https://github.com/howardsun-dev/discord-job-scraper/actions/workflows/ci.yml/badge.svg?branch=dev',
+        href: 'https://github.com/howardsun-dev/discord-job-scraper/actions/workflows/ci.yml',
+      },
+    ],
+  },
+  {
     id: 'ci-cd-portfolio-site',
     name: 'CI/CD Portfolio Site',
     description:
@@ -241,10 +222,6 @@ const projects: Project[] = [
         label: 'View Repository',
         href: 'https://github.com/howardsun-dev/cicd-portfolio',
         kind: 'primary',
-      },
-      {
-        label: 'View Workflow',
-        href: 'https://github.com/howardsun-dev/cicd-portfolio/actions/workflows/main.yml',
       },
     ],
     status: 'live',
@@ -274,11 +251,15 @@ const projects: Project[] = [
 function StatusBadge({ status }: { status: Project['status'] }) {
   const styles: Record<Project['status'], string> = {
     live: 'status-completed',
+    download: 'status-completed',
+    'self-hosted': 'status-completed',
     'in-progress': 'status-in-progress',
     contribution: 'status-planned',
   };
   const labels: Record<Project['status'], string> = {
     live: '● Live',
+    download: '● Download',
+    'self-hosted': '● Self-hosted',
     'in-progress': '● In Progress',
     contribution: '● Open Source',
   };
@@ -329,6 +310,21 @@ function ProjectCard({ project }: { project: Project }) {
         ))}
       </div>
 
+      <div className="project-links">
+        {project.links.map((link) => (
+          <a
+            key={link.label}
+            href={link.href}
+            target="_blank"
+            rel="noreferrer"
+            className={`project-link ${link.kind === 'primary' ? 'primary' : ''}`}
+          >
+            {link.label}
+            <span className="sr-only"> for {project.name} (opens in a new tab)</span>
+          </a>
+        ))}
+      </div>
+
       {/* Badges section */}
       {project.badges && project.badges.length > 0 && (
         <div className="project-badges" aria-label={`${project.name} badges`}>
@@ -363,9 +359,6 @@ export default function ProjectPage() {
           deployment ownership.
         </p>
       </header>
-      <Suspense fallback={null}>
-        <ProjectConstellation />
-      </Suspense>
       <div className="projects-list">
         {projects.map((project) => (
           <ProjectCard key={project.name} project={project} />
