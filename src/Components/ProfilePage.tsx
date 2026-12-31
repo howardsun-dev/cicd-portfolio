@@ -6,6 +6,36 @@ import ResumeSplitButton from './ResumeSplitButton';
 
 const fullName = 'Howard Sun';
 
+const experience = [
+  {
+    company: 'Swell',
+    role: 'Software Engineer',
+    dates: '2023–2025',
+    highlights: [
+      'Added a Content Security Policy to help block cross-site scripting and code injection',
+      'Moved legacy Redux to Redux Toolkit with type-safe hooks',
+      'Raised overall test coverage by 15%',
+    ],
+  },
+  {
+    company: 'Mission Coders',
+    role: 'Co-Founder & Software Engineer',
+    dates: '2018–2022',
+    highlights: [
+      "Led a six-member team that shipped a children's coding platform 5 weeks early",
+      'Moved hosting from a single on-premise server to AWS, cutting resource overhead by 40%',
+    ],
+  },
+  {
+    company: 'Quark Virtual Services',
+    role: 'Co-Founder & Infrastructure Engineer',
+    dates: '2013–2022',
+    highlights: [
+      'Automated server setup with Ansible and Puppet, cutting deployment time by 15%',
+    ],
+  },
+];
+
 function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
@@ -138,16 +168,15 @@ export default function ProfilePage() {
         <p className="bio">
           I work across the stack in TypeScript, React, and Node.js, with a focus on code quality,
           test coverage, and systems that are easy for other engineers to maintain. I've been on
-          both the contributor side and the founding side. I co-led the engineering team at Mission
+          both the contributor side and the founding side. I led a six-member team at Mission
           Coders, shipping a kids' coding platform 5 weeks ahead of schedule.
         </p>
         <p className="bio">
-          Now I'm building toward AI engineering. learning RAG systems, LLM integrations, and vector
-          search by shipping real projects. I document the journey through build-along content and
-          open-source code.
+          I'm currently learning AI engineering: RAG, LLM integrations, and vector search.
         </p>
         <p className="bio open-to">
-          Open to full-stack, frontend, and backend TypeScript/Node roles.
+          Open to full-stack, frontend, and backend roles (TypeScript/Node), and growing into AI
+          engineering.
         </p>
       </section>
       <div className="social-links" aria-label="Primary actions">
@@ -162,6 +191,24 @@ export default function ProfilePage() {
           Contact
         </Link>
       </div>
+      <section className="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title" className="title">
+          Experience
+        </h2>
+        {experience.map((job) => (
+          <article key={job.company} className="experience-item">
+            <h3>{job.company}</h3>
+            <p className="project-role">
+              {job.role} · {job.dates}
+            </p>
+            <ul>
+              {job.highlights.map((highlight) => (
+                <li key={highlight}>{highlight}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </section>
       <aside className="portfolio-built-note" aria-label="Portfolio technology note">
         This portfolio is a working project built with the same stack I use to ship software: React
         19, TypeScript, Vite, TanStack Router, Three.js, anime.js, GitHub Actions, AWS S3, and

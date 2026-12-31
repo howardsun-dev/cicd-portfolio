@@ -1,8 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { lazy, Suspense } from 'react';
 import { usePageTitle } from '../hooks/usePageTitle';
-
-const ProjectConstellation = lazy(() => import('./ProjectConstellation'));
 
 type Project = {
   id: string;
@@ -12,7 +9,7 @@ type Project = {
   outcome: string;
   tech: string[];
   links: { label: string; href: string; kind?: 'primary' | 'secondary' }[];
-  status: 'live' | 'in-progress' | 'contribution';
+  status: 'live' | 'download' | 'self-hosted' | 'in-progress' | 'contribution';
   proofPoints: string[];
   media?: Array<{ type: 'gif' | 'image'; url: string; alt: string }>;
   badges?: Array<{
@@ -24,106 +21,6 @@ type Project = {
 };
 
 const projects: Project[] = [
-  {
-    id: 'lanshare',
-    name: 'LANShare',
-    description:
-      'A tiny TypeScript app for sharing a local folder across a trusted LAN through either a browser control UI or a direct CLI command.',
-    role: 'Solo builder',
-    outcome:
-      'Demonstrates CLI/product design, Express file streaming, secure path handling, browser-based controls, and CI-backed test coverage across unit, integration, and functional layers.',
-    tech: ['TypeScript', 'Node.js', 'Express', 'Playwright', 'Vitest', 'GitHub Actions'],
-    links: [
-      {
-        label: 'View Repository',
-        href: 'https://github.com/howardsun-dev/LANShare',
-        kind: 'primary',
-      },
-      {
-        label: 'View Workflow',
-        href: 'https://github.com/howardsun-dev/LANShare/actions/workflows/ci.yml',
-      },
-    ],
-    status: 'live',
-    proofPoints: [
-      'Local control UI + direct CLI mode',
-      'Traversal-safe file serving',
-      'CI quality gate with lint, tests, and build',
-    ],
-    media: [],
-    badges: [
-      {
-        type: 'build',
-        label: 'CI Passing',
-        url: 'https://img.shields.io/badge/CI-passing-brightgreen',
-        href: 'https://github.com/howardsun-dev/LANShare/actions/workflows/ci.yml',
-      },
-      {
-        type: 'release',
-        label: 'v1.2.0',
-        url: 'https://img.shields.io/badge/release-v1.2.0-blue',
-        href: 'https://github.com/howardsun-dev/LANShare/releases',
-      },
-      {
-        type: 'pipeline',
-        label: 'Test/Lint/Build',
-        url: 'https://img.shields.io/badge/tests%2Flint%2Fbuild-passing-brightgreen',
-        href: 'https://github.com/howardsun-dev/LANShare/actions/workflows/ci.yml',
-      },
-    ],
-  },
-  {
-    id: 'lanshare-electron-desktop-app',
-    name: 'LANShare — Electron Desktop App',
-    description:
-      'A cross-platform Electron wrapper around LANShare that launches the local control server and presents it as a desktop app.',
-    role: 'Desktop app + release pipeline owner',
-    outcome:
-      'Ships signed-release-ready desktop packages through GitHub Actions, with Windows, macOS, and Linux artifacts published from a tagged release workflow.',
-    tech: ['Electron', 'TypeScript', 'Node.js', 'Express', 'electron-builder', 'GitHub Actions'],
-    links: [
-      {
-        label: 'View Repository',
-        href: 'https://github.com/howardsun-dev/LANShare-electron',
-        kind: 'primary',
-      },
-      {
-        label: 'View Release',
-        href: 'https://github.com/howardsun-dev/LANShare-electron/releases/tag/v1.0.0',
-      },
-      {
-        label: 'View Workflow',
-        href: 'https://github.com/howardsun-dev/LANShare-electron/actions/workflows/release.yml',
-      },
-    ],
-    status: 'live',
-    proofPoints: [
-      'Windows/macOS/Linux release artifacts',
-      'Electron-hosted local control UI',
-      'Tagged release pipeline',
-    ],
-    media: [],
-    badges: [
-      {
-        type: 'build',
-        label: 'CI Passing',
-        url: 'https://img.shields.io/badge/CI-passing-brightgreen',
-        href: 'https://github.com/howardsun-dev/LANShare-electron/actions/workflows/ci.yml',
-      },
-      {
-        type: 'release',
-        label: 'v1.0.0',
-        url: 'https://img.shields.io/badge/release-v1.0.0-blue',
-        href: 'https://github.com/howardsun-dev/LANShare-electron/releases',
-      },
-      {
-        type: 'deployed',
-        label: 'Cross-platform',
-        url: 'https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue',
-        href: 'https://github.com/howardsun-dev/LANShare-electron/releases',
-      },
-    ],
-  },
   {
     id: 'quickchat-real-time-chat-app',
     name: 'QuickChat — Real-Time Chat App',
@@ -148,62 +45,84 @@ const projects: Project[] = [
       'Frontend/backend integration',
     ],
     media: [],
-    badges: [
-      {
-        type: 'build',
-        label: 'CI Passing',
-        url: 'https://img.shields.io/badge/CI-passing-brightgreen',
-        href: 'https://github.com/howardsun-dev/quickchat/actions/workflows/ci.yml',
-      },
-      {
-        type: 'deployed',
-        label: 'Live Demo',
-        url: 'https://img.shields.io/badge/demo-live-brightgreen',
-        href: 'https://quickchat-v72jh.sevalla.app/login',
-      },
-      {
-        type: 'pipeline',
-        label: 'Test/Lint/Build',
-        url: 'https://img.shields.io/badge/tests%2Flint%2Fbuild-passing-brightgreen',
-        href: 'https://github.com/howardsun-dev/quickchat/actions/workflows/ci.yml',
-      },
-    ],
   },
   {
-    id: 'discord-job-scraper-bot',
-    name: 'Discord Job Scraper Bot',
+    id: 'lanshare-electron-desktop-app',
+    name: 'LANShare — Electron Desktop App',
     description:
-      'A Discord bot that turns job search into a programmable feed: slash commands now, scheduled scraping, persistence, filtering, and AI-assisted matching next.',
-    role: 'Solo builder',
+      'A cross-platform Electron wrapper around LANShare that launches the local control server and presents it as a desktop app.',
+    role: 'Desktop app + release pipeline owner',
     outcome:
-      'Current milestone: Discord bot skeleton with /ping and /jobs commands; next milestone adds scraping and PostgreSQL.',
-    tech: ['Node.js', 'TypeScript', 'discord.js', 'Puppeteer', 'PostgreSQL', 'Docker', 'AWS'],
+      'Ships signed-release-ready desktop packages through GitHub Actions, with Windows, macOS, and Linux artifacts published from a tagged release workflow.',
+    tech: ['Electron', 'TypeScript', 'Node.js', 'Express', 'electron-builder', 'GitHub Actions'],
     links: [
       {
         label: 'View Repository',
-        href: 'https://github.com/howardsun-dev/discord-job-scraper',
+        href: 'https://github.com/howardsun-dev/LANShare-electron',
         kind: 'primary',
       },
+      {
+        label: 'View Release',
+        href: 'https://github.com/howardsun-dev/LANShare-electron/releases/tag/v1.0.1',
+      },
     ],
-    status: 'in-progress',
+    status: 'download',
     proofPoints: [
-      'Slash-command architecture',
-      'Docker-ready Node.js service',
-      'Roadmap toward AI/RAG job matching',
+      'Windows/macOS/Linux release artifacts',
+      'Electron-hosted local control UI',
+      'Tagged release pipeline',
     ],
     media: [],
     badges: [
       {
         type: 'build',
-        label: 'CI Passing',
-        url: 'https://img.shields.io/badge/CI-passing-brightgreen',
-        href: 'https://github.com/howardsun-dev/discord-job-scraper/actions/workflows/ci.yml',
+        label: 'CI',
+        url: 'https://github.com/howardsun-dev/LANShare-electron/actions/workflows/ci.yml/badge.svg',
+        href: 'https://github.com/howardsun-dev/LANShare-electron/actions/workflows/ci.yml',
       },
       {
-        type: 'pipeline',
-        label: 'Test/Lint/Build',
-        url: 'https://img.shields.io/badge/tests%2Flint%2Fbuild-passing-brightgreen',
-        href: 'https://github.com/howardsun-dev/discord-job-scraper/actions/workflows/ci.yml',
+        type: 'release',
+        label: 'v1.0.1',
+        url: 'https://img.shields.io/badge/release-v1.0.1-blue',
+        href: 'https://github.com/howardsun-dev/LANShare-electron/releases',
+      },
+      {
+        type: 'deployed',
+        label: 'Cross-platform',
+        url: 'https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue',
+        href: 'https://github.com/howardsun-dev/LANShare-electron/releases',
+      },
+    ],
+  },
+  {
+    id: 'lanshare',
+    name: 'LANShare',
+    description:
+      'A tiny TypeScript app for sharing a local folder across a trusted LAN through either a browser control UI or a direct CLI command.',
+    role: 'Solo builder',
+    outcome:
+      'Demonstrates CLI/product design, Express file streaming, secure path handling, browser-based controls, and CI-backed test coverage across unit, integration, and functional layers.',
+    tech: ['TypeScript', 'Node.js', 'Express', 'Playwright', 'Vitest', 'GitHub Actions'],
+    links: [
+      {
+        label: 'View Repository',
+        href: 'https://github.com/howardsun-dev/LANShare',
+        kind: 'primary',
+      },
+    ],
+    status: 'self-hosted',
+    proofPoints: [
+      'Local control UI + direct CLI mode',
+      'Traversal-safe file serving',
+      'CI quality gate with lint, tests, and build',
+    ],
+    media: [],
+    badges: [
+      {
+        type: 'build',
+        label: 'CI',
+        url: 'https://github.com/howardsun-dev/LANShare/actions/workflows/ci.yml/badge.svg',
+        href: 'https://github.com/howardsun-dev/LANShare/actions/workflows/ci.yml',
       },
     ],
   },
@@ -237,8 +156,8 @@ const projects: Project[] = [
     badges: [
       {
         type: 'build',
-        label: 'CI Passing',
-        url: 'https://img.shields.io/badge/CI-passing-brightgreen',
+        label: 'CI',
+        url: 'https://github.com/open-source-labs/Swell/actions/workflows/unit-tests.yml/badge.svg',
         href: 'https://github.com/open-source-labs/Swell/actions/workflows/unit-tests.yml',
       },
       {
@@ -247,11 +166,37 @@ const projects: Project[] = [
         url: 'https://img.shields.io/badge/release-v1.19.0-blue',
         href: 'https://github.com/open-source-labs/Swell/releases',
       },
+    ],
+  },
+  {
+    id: 'discord-job-scraper-bot',
+    name: 'Discord Job Scraper Bot',
+    description:
+      'Searches job boards from Discord slash commands, runs scheduled scrapes, and stores de-duplicated results in PostgreSQL.',
+    role: 'Solo builder',
+    outcome:
+      'Scraping, PostgreSQL storage, and scheduling are built; AI-assisted job matching is the next step.',
+    tech: ['Node.js', 'TypeScript', 'discord.js', 'Puppeteer', 'PostgreSQL', 'Docker', 'AWS'],
+    links: [
       {
-        type: 'pipeline',
-        label: 'Test/Lint/Build',
-        url: 'https://img.shields.io/badge/tests%2Flint%2Fbuild-passing-brightgreen',
-        href: 'https://github.com/open-source-labs/Swell/actions/workflows/unit-tests.yml',
+        label: 'View Repository',
+        href: 'https://github.com/howardsun-dev/discord-job-scraper',
+        kind: 'primary',
+      },
+    ],
+    status: 'in-progress',
+    proofPoints: [
+      'Slash-command job search',
+      'Scheduled multi-board scraping',
+      'PostgreSQL storage with de-duplication',
+    ],
+    media: [],
+    badges: [
+      {
+        type: 'build',
+        label: 'CI',
+        url: 'https://github.com/howardsun-dev/discord-job-scraper/actions/workflows/ci.yml/badge.svg?branch=dev',
+        href: 'https://github.com/howardsun-dev/discord-job-scraper/actions/workflows/ci.yml',
       },
     ],
   },
@@ -272,7 +217,13 @@ const projects: Project[] = [
       'CloudFront',
       'GitHub Actions',
     ],
-    links: [],
+    links: [
+      {
+        label: 'View Repository',
+        href: 'https://github.com/howardsun-dev/cicd-portfolio',
+        kind: 'primary',
+      },
+    ],
     status: 'live',
     proofPoints: [
       'GitHub Actions deploy pipeline',
@@ -283,8 +234,8 @@ const projects: Project[] = [
     badges: [
       {
         type: 'build',
-        label: 'CI Passing',
-        url: 'https://img.shields.io/badge/CI-passing-brightgreen',
+        label: 'CI',
+        url: 'https://github.com/howardsun-dev/cicd-portfolio/actions/workflows/main.yml/badge.svg',
         href: 'https://github.com/howardsun-dev/cicd-portfolio/actions/workflows/main.yml',
       },
       {
@@ -293,12 +244,6 @@ const projects: Project[] = [
         url: 'https://img.shields.io/badge/Deployed-Howardsun.me-brightgreen',
         href: 'https://howardsun.me',
       },
-      {
-        type: 'pipeline',
-        label: 'Test/Lint/Build',
-        url: 'https://img.shields.io/badge/tests%2Flint%2Fbuild-passing-brightgreen',
-        href: 'https://github.com/howardsun-dev/cicd-portfolio/actions/workflows/main.yml',
-      },
     ],
   },
 ];
@@ -306,11 +251,15 @@ const projects: Project[] = [
 function StatusBadge({ status }: { status: Project['status'] }) {
   const styles: Record<Project['status'], string> = {
     live: 'status-completed',
+    download: 'status-completed',
+    'self-hosted': 'status-completed',
     'in-progress': 'status-in-progress',
     contribution: 'status-planned',
   };
   const labels: Record<Project['status'], string> = {
     live: '● Live',
+    download: '● Download',
+    'self-hosted': '● Self-hosted',
     'in-progress': '● In Progress',
     contribution: '● Open Source',
   };
@@ -361,6 +310,21 @@ function ProjectCard({ project }: { project: Project }) {
         ))}
       </div>
 
+      <div className="project-links">
+        {project.links.map((link) => (
+          <a
+            key={link.label}
+            href={link.href}
+            target="_blank"
+            rel="noreferrer"
+            className={`project-link ${link.kind === 'primary' ? 'primary' : ''}`}
+          >
+            {link.label}
+            <span className="sr-only"> for {project.name} (opens in a new tab)</span>
+          </a>
+        ))}
+      </div>
+
       {/* Badges section */}
       {project.badges && project.badges.length > 0 && (
         <div className="project-badges" aria-label={`${project.name} badges`}>
@@ -395,9 +359,6 @@ export default function ProjectPage() {
           deployment ownership.
         </p>
       </header>
-      <Suspense fallback={null}>
-        <ProjectConstellation />
-      </Suspense>
       <div className="projects-list">
         {projects.map((project) => (
           <ProjectCard key={project.name} project={project} />

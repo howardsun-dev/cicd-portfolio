@@ -8,7 +8,7 @@ export default function SiteNav() {
         HS
       </Link>
       <div className="nav-links">
-        <Link className="nav-link" to="/" activeProps={{ 'aria-current': 'page' }}>
+        <Link className="nav-link nav-link--home" to="/" activeProps={{ 'aria-current': 'page' }}>
           Home
         </Link>
         <Link className="nav-link" to="/project" activeProps={{ 'aria-current': 'page' }}>

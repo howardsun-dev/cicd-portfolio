@@ -54,6 +54,13 @@ li {
     transform: none;
 }
 
+.constellation-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
 .skip-link {
     position: fixed;
     top: -100px;
@@ -240,6 +247,23 @@ li {
 .social-link:hover {
     background: rgba(255, 255, 255, 0.3);
     transform: translateY(-2px);
+}
+
+.experience {
+    max-width: 900px;
+    margin: 2.5rem auto 0;
+    text-align: left;
+}
+
+.experience-item + .experience-item {
+    margin-top: 1.25rem;
+}
+
+.experience-item li {
+    margin-top: 0.35rem;
+    padding-left: 1rem;
+    border-left: 2px solid rgba(255, 255, 255, 0.3);
+    line-height: 1.5;
 }
 
 .portfolio-built-note {
@@ -440,8 +464,8 @@ li {
 .nav-link:focus-visible,
 .name-button:focus-visible,
 .social-link:focus-visible,
+.project-link:focus-visible,
 .project-badge:focus-visible,
-.constellation-node-button:focus-visible,
 .tech-cube-chip:focus-visible,
 .dot:focus-visible,
 .skip-link:focus-visible {
@@ -461,10 +485,6 @@ li {
 
     .letter {
         transform: none !important;
-    }
-
-    .project-constellation {
-        display: none;
     }
 }
 
@@ -672,6 +692,43 @@ li {
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.project-links:last-child {
+    margin-bottom: 0;
+}
+
+.project-link {
+    padding: 0.45rem 0.9rem;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    color: #ffffff;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.project-link.primary {
+    background: #ffffff;
+    color: #1e3a5f;
+    font-weight: 700;
+}
+
+.project-link:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+}
+
+.project-link.primary:hover {
+    background: #dbeafe;
+}
+
 .project-badges {
     display: flex;
     flex-wrap: wrap;
@@ -709,108 +766,9 @@ li {
     height: 1.25rem;
 }
 
-/* ===== Project Constellation ===== */
-
-.project-constellation {
-    display: grid;
-    grid-template-columns: minmax(15rem, 0.78fr) minmax(25rem, 1.22fr);
-    align-items: stretch;
-    gap: 1.25rem;
-    max-width: 1000px;
-    margin: 0 auto 1.75rem;
-    padding: 1rem;
-    text-align: left;
-    background: linear-gradient(135deg, rgba(17, 24, 39, 0.34), rgba(255, 255, 255, 0.07));
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 18px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-
-.constellation-copy {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.65rem;
-    min-width: 0;
-}
-
-.constellation-copy h2 {
-    margin: 0;
-    font-size: clamp(1.25rem, 2vw, 1.8rem);
-    color: #ffffff;
-}
-
-.constellation-copy p:not(.eyebrow) {
-    color: rgba(255, 255, 255, 0.82);
-    line-height: 1.6;
-}
-
-.constellation-stage {
-    position: relative;
-    min-height: 22rem;
-    overflow: hidden;
-    border-radius: 16px;
-    background:
-        radial-gradient(circle at 50% 45%, rgba(125, 211, 252, 0.18), transparent 38%),
-        radial-gradient(circle at 78% 22%, rgba(96, 165, 250, 0.12), transparent 28%),
-        rgba(15, 23, 42, 0.28);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.constellation-stage canvas {
-    position: absolute;
-    inset: 0;
-    width: 100% !important;
-    height: 100% !important;
-}
-
-.constellation-controls {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-}
-
-.constellation-node-button {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    display: flex;
-    flex-direction: column;
-    gap: 0.12rem;
-    max-width: 9.5rem;
-    padding: 0.42rem 0.62rem;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 999px;
-    background: rgba(15, 23, 42, 0.46);
-    color: rgba(255, 255, 255, 0.86);
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
-    backdrop-filter: blur(8px);
-    cursor: pointer;
-    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-}
-
-.constellation-node-button span {
-    font-size: 0.76rem;
-    font-weight: 700;
-    line-height: 1.15;
-}
-
-.constellation-node-button small {
-    color: rgba(255, 255, 255, 0.68);
-    font-size: 0.62rem;
-    line-height: 1.15;
-}
-
-.constellation-node-button:hover,
-.constellation-node-button:focus-visible,
-.constellation-node-button.is-active {
-    transform: translate(-50%, -50%) scale(1.04);
-    background: rgba(255, 255, 255, 0.16);
-    border-color: rgba(255, 255, 255, 0.52);
-}
-
 @media (max-width: 768px) {
     :root {
-        --page-top-offset: 9.5rem;
+        --page-top-offset: 6rem;
     }
 
     body {
@@ -866,36 +824,17 @@ li {
         max-width: 100%;
     }
 
-    .tech-cube-section,
-    .project-constellation {
+    .tech-cube-section {
         grid-template-columns: 1fr;
         padding: 0.85rem;
     }
 
-    .tech-cube-copy,
-    .constellation-copy {
+    .tech-cube-copy {
         text-align: center;
     }
 
     .tech-cube-stage {
         min-height: 12.5rem;
-    }
-
-    .constellation-stage {
-        min-height: 19rem;
-    }
-
-    .constellation-node-button {
-        max-width: 7rem;
-        padding: 0.34rem 0.48rem;
-    }
-
-    .constellation-node-button span {
-        font-size: 0.68rem;
-    }
-
-    .constellation-node-button small {
-        font-size: 0.56rem;
     }
 
     .project-header {
@@ -904,11 +843,14 @@ li {
     }
 }
 
-@media (max-width: 430px) {
-    :root {
-        --page-top-offset: 10.5rem;
+/* The HS logo already links home, so drop the duplicate to keep the nav on one row. */
+@media (max-width: 480px) {
+    .nav-link--home {
+        display: none;
     }
+}
 
+@media (max-width: 430px) {
     .site-nav {
         width: calc(100vw - 1rem);
     }
@@ -918,15 +860,14 @@ li {
     }
 
     .nav-link {
-        padding: 0.35rem 0.48rem;
+        padding: 0.35rem;
     }
 
     .project-proof {
         grid-template-columns: 1fr;
     }
 
-    .tech-cube-section,
-    .project-constellation {
+    .tech-cube-section {
         padding: 0.7rem;
     }
 
@@ -937,9 +878,5 @@ li {
     .tech-cube-chip {
         padding: 0.36rem 0.58rem;
         font-size: 0.72rem;
-    }
-
-    .constellation-stage {
-        min-height: 17rem;
     }
 }

@@ -181,3 +181,9 @@
     transform: none;
   }
 }
+
+@media (max-width: 430px) {
+  .resume-split--nav .resume-split__main {
+    padding: 0.35rem;
+  }
+}
